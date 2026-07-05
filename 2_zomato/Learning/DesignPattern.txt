@@ -1,0 +1,488 @@
+# Zomato LLD - Design Patterns Notes
+
+The goal is **not** to use every design pattern. Use a pattern only when it naturally solves a problem.
+
+---
+
+# 1. Strategy Pattern ⭐⭐⭐⭐⭐ (Most Important)
+
+### Intent
+
+Use when there are **multiple ways of performing the same task**.
+
+### Applied in Zomato
+
+## Payment
+
+```text
+PaymentService
+        |
+        +------ UpiPaymentService
+        |
+        +------ CreditCardPaymentService
+        |
+        +------ CashOnDeliveryPaymentService
+```
+
+Usage
+
+```java
+PaymentService paymentService = new UpiPaymentService();
+Payment payment = paymentService.pay(order);
+```
+
+Tomorrow, if the payment method changes:
+
+```java
+PaymentService paymentService = new CashOnDeliveryPaymentService();
+```
+
+No other code changes.
+
+---
+
+## Delivery Agent Allocation
+
+```text
+DeliveryAgentAllocationService
+                |
+                +------ NearestDeliveryAgentAllocationService
+                |
+                +------ LeastBusyDeliveryAgentAllocationService
+                |
+                +------ HighestRatedDeliveryAgentAllocationService
+```
+
+Again, the algorithm changes but the client code remains the same.
+
+---
+
+# 2. Factory Pattern ⭐⭐⭐⭐☆
+
+### Intent
+
+Use when object creation depends on some input.
+
+Instead of writing
+
+```java
+new UpiPaymentService();
+```
+
+everywhere,
+
+create
+
+```java
+PaymentServiceFactory.getPaymentService(paymentType);
+```
+
+Example
+
+```java
+PaymentService paymentService =
+        PaymentServiceFactory.getPaymentService(PaymentType.UPI);
+```
+
+Internally
+
+```text
+UPI
+ ↓
+new UpiPaymentService()
+
+CARD
+ ↓
+new CreditCardPaymentService()
+
+COD
+ ↓
+new CashOnDeliveryPaymentService()
+```
+
+### When to introduce?
+
+Whenever object creation starts looking like
+
+```java
+if(paymentType == UPI)
+    ...
+else if(paymentType == CARD)
+    ...
+```
+
+---
+
+# 3. Singleton Pattern ⭐⭐⭐☆☆
+
+### Intent
+
+Only one object should exist throughout the application.
+
+Possible candidates
+
+```text
+NotificationService
+
+DeliveryAgentAllocationService
+
+PricingEngine
+```
+
+Instead of
+
+```java
+new NotificationService();
+```
+
+everywhere,
+
+use
+
+```java
+NotificationService.getInstance();
+```
+
+---
+
+# 4. Observer Pattern ⭐⭐⭐☆☆
+
+### Intent
+
+When one object changes and multiple objects should be notified automatically.
+
+Example
+
+Order Status changes
+
+Who needs notification?
+
+* User
+* Restaurant
+* Delivery Agent
+
+Instead of
+
+```java
+user.notify();
+
+restaurant.notify();
+
+deliveryAgent.notify();
+```
+
+Order simply calls
+
+```java
+notifyObservers();
+```
+
+Observers receive the update automatically.
+
+Useful for
+
+```text
+Order Status Updates
+```
+
+---
+
+# 5. State Pattern ⭐⭐⭐⭐☆
+
+### Intent
+
+When an object's behavior depends on its current state.
+
+Current implementation
+
+```java
+order.setOrderStatus(CONFIRMED);
+
+order.setOrderStatus(PREPARING);
+
+order.setOrderStatus(OUT_FOR_DELIVERY);
+
+order.setOrderStatus(DELIVERED);
+```
+
+If transition logic becomes complicated,
+
+introduce
+
+```text
+PendingState
+
+ConfirmedState
+
+PreparingState
+
+OutForDeliveryState
+
+DeliveredState
+```
+
+Then
+
+```java
+currentState.next(order);
+```
+
+No interview expects you to implement it unless asked.
+
+Just mentioning it is usually enough.
+
+---
+
+# 6. Builder Pattern ⭐⭐⭐☆☆
+
+### Intent
+
+When constructors become too large.
+
+Suppose Payment becomes
+
+```text
+Payment
+
+Order
+
+Amount
+
+Date
+
+PaymentType
+
+Status
+
+TransactionId
+
+Currency
+
+GatewayResponse
+
+BankReference
+```
+
+Instead of
+
+```java
+new Payment(...)
+```
+
+use
+
+```java
+Payment payment =
+        new PaymentBuilder()
+                .setOrder(order)
+                .setAmount(500)
+                .setPaymentType(UPI)
+                .build();
+```
+
+Cleaner and more readable.
+
+---
+
+# Patterns NOT Required Here
+
+Don't force these patterns.
+
+❌ Command
+
+❌ Mediator
+
+❌ Bridge
+
+❌ Flyweight
+
+❌ Proxy
+
+❌ Chain of Responsibility
+
+Using unnecessary patterns generally makes the design more complicated without adding value.
+
+---
+
+# If Interviewer Asks:
+
+## "Which Design Patterns Have You Used?"
+
+A good answer is:
+
+* **Strategy Pattern**
+
+  * PaymentService
+  * DeliveryAgentAllocationService
+
+* **Factory Pattern (can be introduced)**
+
+  * PaymentServiceFactory
+
+* **Singleton Pattern (optional)**
+
+  * NotificationService
+  * Allocation Service
+
+* **Observer Pattern (if notifications are required)**
+
+* **State Pattern (if order lifecycle becomes complicated)**
+
+* **Builder Pattern (if Payment/Order grows significantly)**
+
+---
+
+# Quick Revision Table
+
+| Pattern   | Ask Yourself                                    | Zomato Example                                 |
+| --------- | ----------------------------------------------- | ---------------------------------------------- |
+| Strategy  | Do I have multiple ways of doing the same task? | PaymentService, DeliveryAgentAllocationService |
+| Factory   | Am I creating different objects based on input? | PaymentServiceFactory                          |
+| Singleton | Should only one instance exist?                 | NotificationService, PricingEngine             |
+| Observer  | Should multiple objects react to one event?     | Order Status Notifications                     |
+| State     | Does behavior depend on current state?          | Order Lifecycle                                |
+| Builder   | Is my constructor becoming too large?           | Payment, Order                                 |
+
+---
+
+# The Questions I Should Ask Myself During Every LLD
+
+Instead of memorizing design patterns, ask these questions while designing.
+
+### 1. Do I have multiple ways of doing the same thing?
+
+Examples
+
+* UPI
+* Credit Card
+* Cash On Delivery
+
+👉 Use **Strategy Pattern**
+
+---
+
+### 2. Am I creating different objects based on some input?
+
+Example
+
+```text
+Payment Type
+
+↓
+
+UPI Service
+
+↓
+
+Card Service
+
+↓
+
+COD Service
+```
+
+👉 Use **Factory Pattern**
+
+---
+
+### 3. Should only one object exist in the application?
+
+Examples
+
+* NotificationService
+* PricingEngine
+* DeliveryAgentAllocationService
+
+👉 Use **Singleton Pattern**
+
+---
+
+### 4. Should multiple objects react when one object's state changes?
+
+Example
+
+```text
+Order Status Changed
+
+↓
+
+User Notified
+
+Restaurant Notified
+
+Delivery Agent Notified
+```
+
+👉 Use **Observer Pattern**
+
+---
+
+### 5. Does an object's behavior depend on its current state?
+
+Example
+
+```text
+PENDING
+
+↓
+
+CONFIRMED
+
+↓
+
+PREPARING
+
+↓
+
+OUT_FOR_DELIVERY
+
+↓
+
+DELIVERED
+```
+
+👉 Use **State Pattern**
+
+---
+
+### 6. Is my constructor becoming too large?
+
+Example
+
+```text
+Payment
+
+Order
+
+Amount
+
+Date
+
+Status
+
+PaymentType
+
+Currency
+
+GatewayResponse
+
+TransactionId
+```
+
+👉 Use **Builder Pattern**
+
+---
+
+# Final Rule
+
+**Never start with the pattern.**
+
+Start by understanding the problem.
+
+Ask yourself the six questions above.
+
+If the answer naturally leads to a design pattern, use it.
+
+Otherwise, keep the design simple.
+
+A clean design with one appropriate pattern is far better than forcing five patterns into the solution.

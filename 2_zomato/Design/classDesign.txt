@@ -1,0 +1,194 @@
+# Food Delivery Application - Initial Class Design
+
+## Entities
+
+### User
+
+* userId
+* userName
+* Address address
+
+---
+
+### Restaurant
+
+* restaurantId
+* restaurantName
+* location
+* RestaurantStatus status
+* Menu menu
+
+**Methods**
+
+* getMenu()
+
+---
+
+### Menu
+
+* List<FoodItem> foodItems
+
+**Methods**
+
+* addFoodItem(FoodItem foodItem)
+* removeFoodItem(FoodItem foodItem)
+* updateFoodItemStatus(FoodItem foodItem, FoodItemStatus status)
+* getFoodItems()
+
+---
+
+### FoodItem
+
+* foodItemId
+* name
+* description
+* price
+* FoodItemStatus status
+
+**Methods**
+
+* updateStatus(FoodItemStatus status)
+
+---
+
+### Cart
+
+* List<CartItem> cartItems
+
+**Methods**
+
+* addItem(FoodItem foodItem)
+* removeItem(FoodItem foodItem)
+* updateQuantity(FoodItem foodItem, int quantity)
+* getCartItems()
+* clearCart()
+
+---
+
+### CartItem
+
+* FoodItem foodItem
+* int quantity
+* String specialInstructions
+
+**Methods**
+
+* incrementQuantity()
+* decrementQuantity()
+* addInstructions(String instructions)
+
+---
+
+### Order
+
+* orderId
+* User user
+* Restaurant restaurant
+* List<OrderItem> orderItems
+* Payment payment
+* totalAmount
+* DeliveryAgent deliveryAgent
+* OrderStatus status
+
+**Methods**
+
+* updateOrderStatus(OrderStatus status)
+
+---
+
+### OrderItem
+
+* FoodItem foodItem
+* int quantity
+* double priceAtPurchase
+
+---
+
+### Payment
+
+* paymentId
+* Order order
+* double amount
+* PaymentType paymentType
+* PaymentStatus paymentStatus
+* Date paymentDate
+
+**Methods**
+
+* updatePaymentStatus(PaymentStatus status)
+
+---
+
+### DeliveryAgent
+
+* deliveryAgentId
+* String name
+* Order assignedOrder
+
+**Methods**
+
+* acceptOrder()
+* completeDelivery()
+
+---
+
+## Interfaces
+
+### PaymentService
+
+* makePayment(Order order)
+
+### DeliveryAgentAllocationService
+
+* allocateDeliveryAgent(Order order)
+
+---
+
+## Concrete Classes
+
+### UPIPaymentService
+
+Implements PaymentService
+
+### CreditCardPaymentService
+
+Implements PaymentService
+
+### NearestDeliveryAgentAllocationService
+
+Implements DeliveryAgentAllocationService
+
+---
+
+## Enums
+
+### OrderStatus
+
+* PENDING
+* CONFIRMED
+* PREPARING
+* PREPARED
+* OUT_FOR_DELIVERY
+* DELIVERED
+* CANCELLED
+
+### RestaurantStatus
+
+* ONLINE
+* OFFLINE
+
+### FoodItemStatus
+
+* AVAILABLE
+* UNAVAILABLE
+
+### PaymentType
+
+* UPI
+* CREDIT_CARD
+
+### PaymentStatus
+
+* PENDING
+* COMPLETED
+* FAILED

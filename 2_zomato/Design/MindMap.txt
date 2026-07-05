@@ -1,0 +1,16 @@
+### ⭐ A reusable template for almost every LLD interview
+
+Whenever you're given an LLD problem, follow this sequence:
+
+```
+1. Clarify Scope
+2. Identify Actors
+3. List Functional Requirements
+4. State Business Rules / Constraints
+5. Define State Transitions (if applicable)
+6. Mention Non-Functional Requirements
+7. Confirm Assumptions with the Interviewer
+8. Start Class Design
+```
+
+If you consistently follow this structure, your first 5–10 minutes of the interview will feel organized and professional, regardless of whether the problem is Swiggy, Uber, BookMyShow, Parking Lot, or Library Management.

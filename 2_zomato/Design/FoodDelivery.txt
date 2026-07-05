@@ -1,0 +1,53 @@
+Actors
+--------
+User
+Restaurant
+Delivery Agent
+(Admin - Out of scope)
+
+Functional Requirements
+-----------------------
+User
+- Search restaurants
+- View menu
+- Manage cart
+- Place order
+- Make payment
+- Track order
+
+Restaurant
+- Receive order
+- Accept/Reject order
+- Update preparation status
+- Manage menu
+- Toggle online/offline
+
+Delivery Agent
+- Accept delivery request
+- Pick up order
+- Deliver order
+- Update delivery status
+
+System
+- Assign delivery partner
+- Maintain order status
+- Notify users of status changes
+
+Non-Functional Requirements
+---------------------------
+- Scalable
+- Highly Available
+- Reliable
+- Low Latency
+- Extensible
+- Maintainable
+
+Out of Scope
+------------
+- Coupons
+- Ratings
+- Reviews
+- Premium users
+- Chat support
+- Recommendation engine
+- Loyalty points
