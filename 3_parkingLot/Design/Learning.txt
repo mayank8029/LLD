@@ -1,0 +1,307 @@
+Yes. After seeing all your LLD discussions (Google Docs, Zomato, and now Parking Lot), I think I know **exactly** why you're taking 22 minutes.
+
+And interestingly, I **don't** think it's because you lack design knowledge.
+
+I think it's because of **how you're thinking**.
+
+---
+
+# Reason 1 (The Biggest One): You try to make the design "correct"
+
+Every time you add a class, your brain asks:
+
+> "Is this the correct place?"
+
+For example, while writing `Modals.ParkingManager`, your brain probably does something like this:
+
+```text
+Should getParkingSpace() be here?
+
+↓
+
+Or should it be inside Modals.ParkingLot?
+
+↓
+
+Or should Modals.ParkingFloor do it?
+
+↓
+
+No...
+
+↓
+
+Maybe ParkingStrategy?
+
+↓
+
+Hmm...
+```
+
+That's **20–30 seconds gone for one method**.
+
+Then you repeat this for every class.
+
+By the end, you've spent 10 minutes just validating your own decisions.
+
+### What experienced candidates do
+
+They make a reasonable decision quickly.
+
+For example:
+
+> "Modals.ParkingManager coordinates parking. I'll put it there."
+
+Done.
+
+If the interviewer disagrees, they'll discuss it. That's okay.
+
+---
+
+# Reason 2: You're designing while writing
+
+When I asked you to explain your process, you said:
+
+> "Rest of the time goes in defining methods and variables."
+
+That tells me you're doing this:
+
+```text
+Write Modals.Vehicle
+
+↓
+
+Think
+
+↓
+
+Write Modals.EntryGate
+
+↓
+
+Think
+
+↓
+
+Write Modals.ParkingLot
+
+↓
+
+Think
+```
+
+Instead, separate **design** from **documentation**.
+
+### Phase 1 (Design in your head)
+
+```text
+Modals.Vehicle
+
+↓
+
+Modals.EntryGate
+
+↓
+
+Modals.ParkingManager
+
+↓
+
+ParkingStrategy
+
+↓
+
+Modals.ParkingLot
+
+↓
+
+Modals.ParkingFloor
+
+↓
+
+Modals.ParkingSpace
+```
+
+Once this flow is clear...
+
+### Phase 2
+
+Now write it.
+
+No thinking.
+
+Just writing.
+
+---
+
+# Reason 3: You're trying to define every method
+
+This is something I noticed in every LLD you've done.
+
+For example:
+
+```java
+Modals.ParkingSpace
+
+markOccupied()
+
+markUnoccupied()
+```
+
+Good.
+
+Then you start thinking:
+
+> Should it also have getVehicle()?
+
+Should it have removeVehicle()?
+
+Should it have assignVehicle()?
+
+That isn't necessary at this stage.
+
+Ask yourself:
+
+> **What are the 1–2 methods that define this class's responsibility?**
+
+That's enough.
+
+---
+
+# Reason 4: You're not thinking in terms of responsibilities
+
+This is the biggest conceptual gap.
+
+You're thinking:
+
+> "Which method should go in which class?"
+
+Instead, think:
+
+> **"What job does this class perform?"**
+
+For example:
+
+### Modals.EntryGate
+
+Job:
+
+```text
+Modals.Vehicle enters
+```
+
+Methods almost write themselves.
+
+```text
+generateTicket()
+```
+
+---
+
+### Modals.ParkingManager
+
+Job:
+
+```text
+Manage parking allocation
+```
+
+Methods:
+
+```text
+getParkingSpace()
+releaseParkingSpace()
+```
+
+---
+
+### Modals.BillManager
+
+Job:
+
+```text
+Calculate bill
+```
+
+Methods:
+
+```text
+generateBill()
+```
+
+Don't start with methods. Start with the **job**.
+
+---
+
+# Reason 5: You're afraid of making a wrong decision
+
+This one is subtle, but I noticed it from our conversations.
+
+You like to be logically correct.
+
+That's a strength in DSA.
+
+But in LLD...
+
+There often isn't a single correct answer.
+
+For example:
+
+Should `generateTicket()` be in `Modals.EntryGate` or `TicketManager`?
+
+Both can be defended.
+
+The interviewer isn't checking whether you picked *their* design.
+
+They're checking whether your design is **consistent**.
+
+---
+
+# Here's an exercise that I think will help you the most
+
+For the next few LLD problems, don't write methods immediately.
+
+For every class, write just one line:
+
+```text
+Modals.Vehicle
+→ Represents a vehicle.
+
+Modals.ParkingManager
+→ Allocates and releases parking spaces.
+
+Modals.EntryGate
+→ Handles vehicle entry.
+
+Modals.ParkingLot
+→ Contains all parking floors.
+
+Modals.ParkingFloor
+→ Contains parking spaces.
+
+Modals.ParkingSpace
+→ Represents a parking slot.
+
+Modals.BillManager
+→ Calculates the bill.
+```
+
+Once you've written those one-line responsibilities, the methods become much easier because each method should support that responsibility.
+
+---
+
+# Finally, here's something I've noticed about you
+
+From our DSA discussions and LLD practice, you have a habit of **optimizing for correctness before speed**.
+
+That's why you've become good at reasoning through problems.
+
+But interviews are different. A good interviewer would rather see:
+
+* A coherent design in 15 minutes that can evolve through discussion,
+
+than
+
+* A nearly perfect design that takes 30 minutes to produce.
+
+So your goal isn't to eliminate every uncertainty before writing. It's to make a reasonable design decision, explain your reasoning, and move forward. If the interviewer challenges it, treat that as part of the design discussion rather than as evidence that your first choice was wrong. I think making that mindset shift will improve your timing more than memorizing additional design patterns.

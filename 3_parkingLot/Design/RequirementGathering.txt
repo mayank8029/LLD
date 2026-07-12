@@ -1,0 +1,158 @@
+# Parking Lot LLD
+
+## a. Functional Requirements
+
+1. Support three types of vehicles:
+
+   * Small
+   * Medium
+   * Large
+
+2. A vehicle should receive a parking ticket at the entry gate.
+
+3. There should be a Parking Lot.
+
+4. A Parking Lot can have multiple Parking Floors.
+
+5. Each Parking Floor can have multiple Parking Spaces.
+
+6. A vehicle should be assigned an appropriate Parking Space.
+
+7. The assigned Parking Space should be marked as occupied.
+
+8. At the time of exit:
+
+   * Calculate the parking bill.
+   * Mark the Parking Space as unoccupied.
+
+---
+
+## b. Non-Functional Requirements
+
+1. The code should be loosely coupled.
+
+2. The design should be extensible to support:
+
+   * New Modals.Vehicle types
+   * New Parking Space types
+   * Multiple Parking Strategies
+   * Multiple Bill Calculation Strategies
+
+3. The design should follow SOLID principles wherever applicable.
+
+---
+
+## c. Classes / Entities
+
+1. VehicleType (Enum)
+2. ParkingType (Enum)
+3. Modals.Vehicle
+4. Modals.EntryGate
+5. Modals.ParkingLot
+6. Modals.ParkingFloor
+7. Modals.ParkingSpace
+8. Modals.ParkingManager
+9. ParkingStrategy (Interface)
+10. Modals.Ticket
+11. Modals.BillManager
+12. BillCalculationStrategy (Interface)
+
+---
+
+## d. Class Design
+
+### VehicleType (Enum)
+
+* SMALL
+* MEDIUM
+* LARGE
+
+---
+
+### ParkingType (Enum)
+
+* SMALL
+* MEDIUM
+* LARGE
+
+---
+
+### Modals.Vehicle
+
+* vehicleNumber
+* vehicleType
+* Modals.Ticket
+
+---
+
+### Modals.EntryGate
+
+* entryGateNumber
+* Modals.ParkingManager
+
+- generateTicket(Modals.Vehicle)
+
+---
+
+### Modals.ParkingLot
+
+* List<Modals.ParkingFloor>
+
+- getParkingFloors()
+
+---
+
+### Modals.ParkingFloor
+
+* floorNumber
+* List<Modals.ParkingSpace>
+
+- getParkingSpaces()
+
+---
+
+### Modals.ParkingSpace
+
+* parkingType
+* isOccupied
+
+- markSpaceOccupied()
+
+- markSpaceUnoccupied()
+
+---
+
+### ParkingStrategy (Interface)
+
+* getParkingSpace(Modals.Vehicle)
+
+---
+
+### Modals.ParkingManager
+
+* Modals.ParkingLot
+* ParkingStrategy
+
+- getParkingSpace(Modals.Vehicle)
+
+---
+
+### Modals.Ticket
+
+* Modals.Vehicle
+* VehicleType
+* Modals.ParkingSpace
+* entryTime
+
+---
+
+### BillCalculationStrategy (Interface)
+
+* calculateBill(Modals.Ticket)
+
+---
+
+### Modals.BillManager
+
+* BillCalculationStrategy
+- generateBill(Modals.Ticket)
